@@ -182,7 +182,9 @@ ISLP is also available as a free PDF from the [authors' website](https://www.sta
 - Perceptron, hidden layers, and activation functions
 - Loss functions, gradient descent, and backpropagation intuition
 
-**Resources / assignment:** ISLP Ch. 10; Müller & Guido neural-network section; introductory NN lab
+**Resources / assignment:** ISLP Ch. 10; Müller & Guido neural-network section; student pass-or-fail lab
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Reben80/Data201-Fall2026-CRN21732/blob/main/week-12/Week12_Neural_Network_Lab.ipynb)
 
 📁 [Open week materials →](week-12/)
 

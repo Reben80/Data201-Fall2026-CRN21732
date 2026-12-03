@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="480" viewBox="0 0 1120 480">
+  <rect width="1120" height="480" fill="#f7f9fb" rx="20"/>
+  <text x="40" y="42" fill="#0072b2" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700">One neuron · three steps</text>
+
+  <rect x="36" y="100" width="230" height="78" rx="14" fill="#0072b2"/>
+  <text x="151" y="132" text-anchor="middle" fill="#ffffff" font-family="Montserrat, Arial, sans-serif" font-size="18" font-weight="650">Hours studied</text>
+  <text x="151" y="158" text-anchor="middle" fill="#d6ebf8" font-family="Montserrat, Arial, sans-serif" font-size="15">input x1</text>
+
+  <rect x="36" y="230" width="230" height="78" rx="14" fill="#0f7a72"/>
+  <text x="151" y="262" text-anchor="middle" fill="#ffffff" font-family="Montserrat, Arial, sans-serif" font-size="18" font-weight="650">Hours slept</text>
+  <text x="151" y="288" text-anchor="middle" fill="#d7f3f0" font-family="Montserrat, Arial, sans-serif" font-size="15">input x2</text>
+
+  <line x1="266" y1="139" x2="470" y2="210" stroke="#1c2430" stroke-width="3"/>
+  <line x1="266" y1="269" x2="470" y2="230" stroke="#1c2430" stroke-width="3"/>
+  <rect x="300" y="148" width="78" height="28" rx="8" fill="#ffffff" stroke="#d5dee6"/>
+  <text x="339" y="168" text-anchor="middle" fill="#0072b2" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="700">× w1</text>
+  <rect x="300" y="248" width="78" height="28" rx="8" fill="#ffffff" stroke="#d5dee6"/>
+  <text x="339" y="268" text-anchor="middle" fill="#0f7a72" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="700">× w2</text>
+
+  <circle cx="540" cy="220" r="72" fill="#1c2430"/>
+  <text x="540" y="208" text-anchor="middle" fill="#ffffff" font-family="Montserrat, Arial, sans-serif" font-size="28" font-weight="650">Σ</text>
+  <text x="540" y="236" text-anchor="middle" fill="#9fb0bf" font-family="Montserrat, Arial, sans-serif" font-size="14">+ bias b</text>
+
+  <rect x="470" y="78" width="140" height="36" rx="10" fill="#e8f3fb"/>
+  <text x="540" y="101" text-anchor="middle" fill="#0072b2" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="700">bias b</text>
+  <line x1="540" y1="114" x2="540" y2="148" stroke="#0072b2" stroke-width="2.5"/>
+
+  <line x1="612" y1="220" x2="760" y2="220" stroke="#1c2430" stroke-width="3"/>
+  <polygon points="760,212 776,220 760,228" fill="#1c2430"/>
+
+  <rect x="790" y="160" width="280" height="120" rx="16" fill="#ffffff" stroke="#d5dee6"/>
+  <text x="930" y="200" text-anchor="middle" fill="#5c6b78" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="700">STEP RULE</text>
+  <text x="930" y="232" text-anchor="middle" fill="#1c2430" font-family="Montserrat, Arial, sans-serif" font-size="20" font-weight="650">z &gt; 0  →  pass</text>
+  <text x="930" y="260" text-anchor="middle" fill="#1c2430" font-family="Montserrat, Arial, sans-serif" font-size="20" font-weight="650">else  →  fail</text>
+
+  <text x="560" y="400" text-anchor="middle" fill="#1c2430" font-family="Montserrat, Arial, sans-serif" font-size="20" font-weight="650">z = w1·x1 + w2·x2 + b</text>
+  <text x="560" y="440" text-anchor="middle" fill="#5c6b78" font-family="Montserrat, Arial, sans-serif" font-size="16">Weights say how much each input matters. Bias is the hurdle the evidence must clear.</text>
+</svg>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="460" viewBox="0 0 1120 460">
+  <rect width="1120" height="460" fill="#f7f9fb" rx="20"/>
+
+  <g>
+    <rect x="24" y="20" width="344" height="420" rx="16" fill="#ffffff"/>
+    <text x="48" y="58" fill="#0072b2" font-family="Montserrat, Arial, sans-serif" font-size="22" font-weight="700">ReLU</text>
+    <text x="48" y="86" fill="#5c6b78" font-family="Montserrat, Arial, sans-serif" font-size="15">max(0, z)</text>
+    <line x1="70" y1="250" x2="320" y2="250" stroke="#d5dee6" stroke-width="2"/>
+    <line x1="160" y1="120" x2="160" y2="320" stroke="#d5dee6" stroke-width="2"/>
+    <polyline points="80,250 160,250 300,130" fill="none" stroke="#0072b2" stroke-width="4" stroke-linejoin="round"/>
+    <text x="48" y="360" fill="#1c2430" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="650">Default in hidden layers</text>
+    <text x="48" y="388" fill="#3d4c5c" font-family="Montserrat, Arial, sans-serif" font-size="15">Negatives become 0.</text>
+    <text x="48" y="410" fill="#3d4c5c" font-family="Montserrat, Arial, sans-serif" font-size="15">Positives pass through.</text>
+  </g>
+
+  <g>
+    <rect x="388" y="20" width="344" height="420" rx="16" fill="#ffffff"/>
+    <text x="412" y="58" fill="#0f7a72" font-family="Montserrat, Arial, sans-serif" font-size="22" font-weight="700">Sigmoid</text>
+    <text x="412" y="86" fill="#5c6b78" font-family="Montserrat, Arial, sans-serif" font-size="15">1 / (1 + e^(−z))</text>
+    <line x1="434" y1="280" x2="684" y2="280" stroke="#d5dee6" stroke-width="2"/>
+    <line x1="540" y1="130" x2="540" y2="300" stroke="#d5dee6" stroke-width="2"/>
+    <path d="M450 270 C 510 270, 530 150, 670 145" fill="none" stroke="#0f7a72" stroke-width="4"/>
+    <text x="412" y="360" fill="#1c2430" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="650">Binary output</text>
+    <text x="412" y="388" fill="#3d4c5c" font-family="Montserrat, Arial, sans-serif" font-size="15">Squashes any number</text>
+    <text x="412" y="410" fill="#3d4c5c" font-family="Montserrat, Arial, sans-serif" font-size="15">into a probability, 0 to 1.</text>
+  </g>
+
+  <g>
+    <rect x="752" y="20" width="344" height="420" rx="16" fill="#ffffff"/>
+    <text x="776" y="58" fill="#c45c26" font-family="Montserrat, Arial, sans-serif" font-size="22" font-weight="700">Tanh</text>
+    <text x="776" y="86" fill="#5c6b78" font-family="Montserrat, Arial, sans-serif" font-size="15">range −1 to +1</text>
+    <line x1="798" y1="230" x2="1048" y2="230" stroke="#d5dee6" stroke-width="2"/>
+    <line x1="910" y1="130" x2="910" y2="320" stroke="#d5dee6" stroke-width="2"/>
+    <path d="M820 300 C 880 300, 890 150, 1040 150" fill="none" stroke="#c45c26" stroke-width="4"/>
+    <text x="776" y="360" fill="#1c2430" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="650">Sometimes hidden</text>
+    <text x="776" y="388" fill="#3d4c5c" font-family="Montserrat, Arial, sans-serif" font-size="15">Like sigmoid, but centered</text>
+    <text x="776" y="410" fill="#3d4c5c" font-family="Montserrat, Arial, sans-serif" font-size="15">at zero. Can saturate too.</text>
+  </g>
+</svg>

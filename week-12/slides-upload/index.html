@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html class="sl-root decks export offline loaded">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neural networks</title>
+<link rel="stylesheet" type="text/css" href="lib/offline-v2.css">
+</head>
+<body class="reveal-viewport theme-font-montserrat theme-color-white-blue">
+<div class="reveal"><div class="slides">
+<section data-id="title">
+<div class="sl-block" data-block-type="text" style="width:1000px;left:80px;top:150px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Data 201 · Week 12</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1100px;left:80px;top:198px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h1 style="margin:0;color:#1c2430;font-size:64px;line-height:1.08;font-weight:650;letter-spacing:-0.03em;">Neural networks</h1></div></div>
+<div class="sl-block" data-block-type="text" style="width:200px;left:80px;top:292px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;"><span style="display:inline-block;width:88px;height:5px;background:#0072b2;"></span></p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1000px;left:80px;top:328px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#1c2430;font-size:28px;line-height:1.35;">From one neuron to a network that can bend</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:800px;left:80px;top:540px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#1c2430;font-size:28px;line-height:1.35;">Rebin Muhammad<br/><span style="color:#5c6b78;font-size:20px;">Montgomery College</span></p></div></div>
+<aside class="notes">Open with the lab story: will a student pass, given hours studied and hours slept? Last week a forest averaged many trees. This week one model builds its own features. Promise: by the end they can explain the structure and how training changes the weights. Readings are ISLP Chapter 10 and the Müller and Guido neural-network section. We will not derive every derivative.</aside>
+</section>
+<section data-id="today">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Today</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:36px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">Six ideas, one training loop</h2></div></div>
+<div class="sl-block" data-block-type="text" style="width:360px;left:64px;top:168px;height:220px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:22px 24px;height:100%;box-sizing:border-box;"><p style="margin:0;color:#0072b2;font-size:28px;font-weight:650;letter-spacing:-0.03em;line-height:1;">01</p><p style="margin:12px 0 0;color:#1c2430;font-size:24px;line-height:1.2;font-weight:650;">Perceptron</p><p style="margin:10px 0 0;color:#3d4c5c;font-size:18px;line-height:1.35;">How one neuron makes a yes or no decision.</p></div></div></div><div class="sl-block" data-block-type="text" style="width:360px;left:442px;top:168px;height:220px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:22px 24px;height:100%;box-sizing:border-box;"><p style="margin:0;color:#0072b2;font-size:28px;font-weight:650;letter-spacing:-0.03em;line-height:1;">02</p><p style="margin:12px 0 0;color:#1c2430;font-size:24px;line-height:1.2;font-weight:650;">Hidden layers</p><p style="margin:10px 0 0;color:#3d4c5c;font-size:18px;line-height:1.35;">Where a straight cut gets more power.</p></div></div></div><div class="sl-block" data-block-type="text" style="width:360px;left:820px;top:168px;height:220px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:22px 24px;height:100%;box-sizing:border-box;"><p style="margin:0;color:#0072b2;font-size:28px;font-weight:650;letter-spacing:-0.03em;line-height:1;">03</p><p style="margin:12px 0 0;color:#1c2430;font-size:24px;line-height:1.2;font-weight:650;">Activations</p><p style="margin:10px 0 0;color:#3d4c5c;font-size:18px;line-height:1.35;">Why the boundary is allowed to bend.</p></div></div></div><div class="sl-block" data-block-type="text" style="width:360px;left:64px;top:418px;height:220px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:22px 24px;height:100%;box-sizing:border-box;"><p style="margin:0;color:#0072b2;font-size:28px;font-weight:650;letter-spacing:-0.03em;line-height:1;">04</p><p style="margin:12px 0 0;color:#1c2430;font-size:24px;line-height:1.2;font-weight:650;">Loss</p><p style="margin:10px 0 0;color:#3d4c5c;font-size:18px;line-height:1.35;">One number for how wrong the prediction is.</p></div></div></div><div class="sl-block" data-block-type="text" style="width:360px;left:442px;top:418px;height:220px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:22px 24px;height:100%;box-sizing:border-box;"><p style="margin:0;color:#0072b2;font-size:28px;font-weight:650;letter-spacing:-0.03em;line-height:1;">05</p><p style="margin:12px 0 0;color:#1c2430;font-size:24px;line-height:1.2;font-weight:650;">Gradient descent</p><p style="margin:10px 0 0;color:#3d4c5c;font-size:18px;line-height:1.35;">How a weight steps toward a better value.</p></div></div></div><div class="sl-block" data-block-type="text" style="width:360px;left:820px;top:418px;height:220px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:22px 24px;height:100%;box-sizing:border-box;"><p style="margin:0;color:#0072b2;font-size:28px;font-weight:650;letter-spacing:-0.03em;line-height:1;">06</p><p style="margin:12px 0 0;color:#1c2430;font-size:24px;line-height:1.2;font-weight:650;">Backprop</p><p style="margin:10px 0 0;color:#3d4c5c;font-size:18px;line-height:1.35;">Which weight is to blame, and by how much.</p></div></div></div>
+<aside class="notes">Teaching order: one neuron and its limit, then hidden layers and activations, then loss, then how training updates weights. Gradient descent and backpropagation are the 'how it learns' half. If time is short, do the perceptron by hand, the hidden-layer picture, ReLU, and the four-step loop, then send them to the lab. The lab is the same student-pass story.</aside>
+</section>
+<section data-id="why">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">The idea</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:36px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">One straight cut is not always enough</h2></div></div>
+<div class="sl-block" data-block-type="text" style="width:560px;left:64px;top:160px;height:430px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:32px;height:100%;box-sizing:border-box;">
+<p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.12em;">LINEAR MODELS</p>
+<p style="margin:18px 0 0;color:#1c2430;font-size:28px;font-weight:650;line-height:1.25;">Great when the pattern is simple</p>
+<p style="margin:18px 0 0;color:#3d4c5c;font-size:22px;line-height:1.4;">House price versus size can be close to a straight line. One neuron is that kind of model.</p>
+</div></div></div>
+<div class="sl-block" data-block-type="text" style="width:560px;left:656px;top:160px;height:430px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#10283d;border-radius:18px;padding:32px;height:100%;box-sizing:border-box;">
+<p style="margin:0;color:#8ec8ee;font-size:15px;font-weight:700;letter-spacing:0.12em;">TANGLED PATTERNS</p>
+<p style="margin:18px 0 0;color:#ffffff;font-size:28px;font-weight:650;line-height:1.25;">Studying helps only if you also slept</p>
+<p style="margin:18px 0 0;color:#d5e4f0;font-size:22px;line-height:1.4;">A stack of simple neurons can learn a bent boundary from examples.</p>
+</div></div></div>
+<aside class="notes">Define a neural network in one sentence: connected neurons, organized in layers, that learn by changing weights. Give the running example: predict pass or fail from hours studied and hours slept. Mention MNIST only as the textbook's famous picture: 60,000 training images, 28 by 28 pixels, digits 0 to 9, ISLP Table 10.1. We will not train on MNIST today. Ask: if a student studied 8 hours but slept 4, should that look like a student who studied 8 and slept 8?</aside>
+</section>
+<section data-id="perceptron">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Building block</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:34px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">A perceptron is one neuron</h2></div></div>
+<div class="sl-block" data-block-type="image" style="width:1120px;height:540px;left:80px;top:122px;"><div class="sl-block-content" style="z-index:11;width:100%;height:100%;"><img alt="One neuron: two inputs, weighted sum plus bias, then a step" src="deck-week12/perceptron.svg" style="width:100%;height:100%;object-fit:contain;"/></div></div>
+<aside class="notes">Walk the three operations: receive inputs, weighted sum plus bias, then a step. Inputs are the facts. Weights say how much each fact matters. Bias is how easy it is to say yes. The step rule here is: predict 1 if z is greater than 0, otherwise 0. Say that a real network usually uses a smooth function, such as a sigmoid, instead of a hard step. The hard step is the clearest first picture. Weights are not chosen by hand in practice. Training finds them.</aside>
+</section>
+<section data-id="byhand">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Try it</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:34px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">Same study hours. Sleep changes the answer.</h2></div></div>
+<div class="sl-block" data-block-type="text" style="width:560px;left:64px;top:155px;height:290px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#e8f6ef;border-radius:18px;padding:28px 30px;height:100%;box-sizing:border-box;">
+<p style="margin:0;color:#2c8653;font-size:15px;font-weight:700;letter-spacing:0.12em;">STUDENT A · PASS</p>
+<p style="margin:14px 0 0;color:#1c2430;font-size:24px;font-weight:650;">Studied 4 h, slept 6 h</p>
+<p style="margin:18px 0 0;color:#1c2430;font-size:22px;line-height:1.45;">z = 0.5×4 + 0.3×6 − 3.5<br/>z = 2.0 + 1.8 − 3.5 = 0.3</p>
+<p style="margin:16px 0 0;color:#2c8653;font-size:22px;font-weight:650;">0.3 &gt; 0, so the neuron says pass.</p>
+</div></div></div>
+<div class="sl-block" data-block-type="text" style="width:560px;left:656px;top:155px;height:290px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:28px 30px;height:100%;box-sizing:border-box;">
+<p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.12em;">STUDENT B · FAIL</p>
+<p style="margin:14px 0 0;color:#1c2430;font-size:24px;font-weight:650;">Studied 4 h, slept 2 h</p>
+<p style="margin:18px 0 0;color:#1c2430;font-size:22px;line-height:1.45;">z = 0.5×4 + 0.3×2 − 3.5<br/>z = 2.0 + 0.6 − 3.5 = −0.9</p>
+<p style="margin:16px 0 0;color:#0072b2;font-size:22px;font-weight:650;">−0.9 is not above 0, so fail.</p>
+</div></div></div>
+<div class="sl-block" data-block-type="text" style="width:1150px;left:64px;top:480px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#5c6b78;font-size:20px;">Bias −3.5 is a hurdle. The weighted evidence must clear 3.5 before the neuron says pass. These weights are an illustration, not a trained model.</p></div></div>
+<aside class="notes">Do this slowly on the board if you can. Ask what the bias of −3.5 means before you say it: it is a hurdle. Both students studied 4 hours. Sleep is what flips the decision, because 0.3 times the missing 4 hours is 1.2, which is enough to drop z from 0.3 to −0.9. Ask where the weights 0.5 and 0.3 come from. Answer: from training, which we reach in the gradient-descent section. Do not imply these particular weights were fit to our lab data.</aside>
+</section>
+<section data-id="limit">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">The limit</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:34px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">One neuron draws one straight boundary</h2></div></div>
+<div class="sl-block" data-block-type="image" style="width:1120px;height:540px;left:80px;top:122px;"><div class="sl-block-content" style="z-index:11;width:100%;height:100%;"><img alt="A straight line cannot separate a bent pass-fail pattern" src="deck-week12/one-line.svg" style="width:100%;height:100%;object-fit:contain;"/></div></div>
+<aside class="notes">A single perceptron separates classes with one straight line. That is enough when the classes really are linearly separable. Point at the schematic: the orange points need both enough study and enough sleep, so they sit in a region a single line cuts through. Ask students to imagine drawing one straight line that puts every orange dot on one side and every blue dot on the other. They cannot. The next picture is the fix: more neurons, feeding each other. This figure is a sketch, not a plot of the lab data. They will see the real plot in Colab.</aside>
+</section>
+<section data-id="layers">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Hidden layers</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:34px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">Neurons that feed other neurons</h2></div></div>
+<div class="sl-block" data-block-type="image" style="width:1120px;height:540px;left:80px;top:122px;"><div class="sl-block-content" style="z-index:11;width:100%;height:100%;"><img alt="Three inputs, three hidden neurons, one output" src="deck-week12/layers.svg" style="width:100%;height:100%;object-fit:contain;"/></div></div>
+<aside class="notes">Name the three layers: input, hidden, output. Each hidden neuron sees every input, but with its own weights and its own bias. It computes a weighted sum, adds the bias, then applies an activation. Its output becomes an input to the next layer. Hidden units can learn features we did not name, such as 'studied a lot' or 'well rested.' The output neuron combines those. Deep learning means many hidden layers. In this class, one hidden layer is enough to see the idea. Same input value, different connection: the weight on that arrow is different.</aside>
+</section>
+<section data-id="params">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Counting</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:36px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">Parameters = weights plus biases</h2></div></div>
+<div class="sl-block" data-block-type="text" style="width:520px;left:64px;top:155px;height:480px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#10283d;border-radius:18px;padding:32px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;">
+<p style="margin:0;color:#8ec8ee;font-size:16px;font-weight:700;letter-spacing:0.12em;">ONE LAYER</p>
+<p style="margin:18px 0 0;color:#ffffff;font-size:32px;line-height:1.3;font-weight:650;">(inputs + 1) × units</p>
+<p style="margin:18px 0 0;color:#d5e4f0;font-size:20px;line-height:1.4;">The +1 is the bias on each neuron. The input layer itself has no weights.</p>
+</div></div></div>
+<div class="sl-block" data-block-type="text" style="width:600px;left:616px;top:155px;height:480px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:28px 32px;height:100%;box-sizing:border-box;">
+<p style="margin:0;color:#0072b2;font-size:16px;font-weight:700;">LAB NETWORK · 2 INPUTS, 5 HIDDEN, 1 OUTPUT</p>
+<p style="margin:22px 0 0;color:#1c2430;font-size:24px;line-height:1.45;">Hidden: (2 + 1) × 5 = <strong>15</strong></p>
+<p style="margin:12px 0 0;color:#1c2430;font-size:24px;line-height:1.45;">Output: (5 + 1) × 1 = <strong>6</strong></p>
+<p style="margin:18px 0 0;color:#0072b2;font-size:28px;font-weight:650;">Total: 21</p>
+<p style="margin:18px 0 0;color:#3d4c5c;font-size:18px;line-height:1.4;">More units can learn a more complicated pattern, and they can also overfit a small dataset.</p>
+</div></div></div>
+<aside class="notes">Write the formula before the example: parameters in a layer equal (number of inputs to that layer + 1) times the number of units. The +1 is the bias. Input units are just the features, so they add no parameters. Lab check: 15 + 6 = 21. In the notebook, coefs_ holds weights and intercepts_ holds biases. They should match this count. More parameters mean more flexibility and a higher chance of overfitting when the training set is small. Hidden-layer width, such as 32 or 128, is a choice we make. It is a hyperparameter, not something the loss solves for directly.</aside>
+</section>
+<section data-id="activations">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Activation functions</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:34px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">The function that lets a neuron bend</h2></div></div>
+<div class="sl-block" data-block-type="image" style="width:1120px;height:540px;left:80px;top:120px;"><div class="sl-block-content" style="z-index:11;width:100%;height:100%;"><img alt="ReLU, sigmoid, and tanh" src="deck-week12/activations.svg" style="width:100%;height:100%;object-fit:contain;"/></div></div>
+<aside class="notes">Each neuron does three things: weighted sum, add bias to get z, then apply f(z). ReLU is max(0, z). It is the usual hidden-layer choice because it is simple and fast. Sigmoid squashes any number into 0 to 1, so it is a natural binary output: a probability. Tanh is similar but ranges from −1 to +1. Both sigmoid and tanh flatten out for large z. At z = 2, sigmoid is already about 0.88. At z = 4 it is about 0.98. Big changes in z then barely change the output, which slows learning. That flattening is called saturation. Mention it only if someone asks why we do not use sigmoid everywhere.</aside>
+</section>
+<section data-id="bend">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Why activations</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:32px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">Without one, extra layers still make a line</h2></div></div>
+<div class="sl-block" data-block-type="text" style="width:1152px;left:64px;top:145px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><table style="width:100%;border-collapse:collapse;background:#ffffff;border-radius:16px;overflow:hidden;font-size:22px;color:#1c2430;">
+<tr style="background:#10283d;color:#ffffff;">
+<th style="text-align:left;padding:14px 18px;font-weight:650;">x</th>
+<th style="text-align:left;padding:14px 18px;font-weight:650;">2x − 4</th>
+<th style="text-align:left;padding:14px 18px;font-weight:650;">No ReLU · ×3</th>
+<th style="text-align:left;padding:14px 18px;font-weight:650;">ReLU, then ×3</th>
+</tr>
+<tr><td style="padding:12px 18px;">0</td><td style="padding:12px 18px;">−4</td><td style="padding:12px 18px;">−12</td><td style="padding:12px 18px;">0</td></tr>
+<tr style="background:#f4f7fa;"><td style="padding:12px 18px;">1</td><td style="padding:12px 18px;">−2</td><td style="padding:12px 18px;">−6</td><td style="padding:12px 18px;">0</td></tr>
+<tr><td style="padding:12px 18px;">2</td><td style="padding:12px 18px;">0</td><td style="padding:12px 18px;">0</td><td style="padding:12px 18px;">0</td></tr>
+<tr style="background:#f4f7fa;"><td style="padding:12px 18px;">3</td><td style="padding:12px 18px;">2</td><td style="padding:12px 18px;">6</td><td style="padding:12px 18px;">6</td></tr>
+<tr><td style="padding:12px 18px;">4</td><td style="padding:12px 18px;">4</td><td style="padding:12px 18px;">12</td><td style="padding:12px 18px;">12</td></tr>
+</table></div></div>
+<div class="sl-block" data-block-type="text" style="width:1150px;left:64px;top:560px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#1c2430;font-size:22px;">No activation: ŷ = 6x − 12, still a straight line. ReLU holds the left side at 0, then the slope changes.</p></div></div>
+<aside class="notes">Tell the short algebra story. If h = 2x − 4 and the next neuron is just ŷ = 3h, then ŷ = 6x − 12. Ten layers of pure weighted sums still collapse into one line. With ReLU in the middle, negative weighted sums become 0, so the output stays flat and then rises. Walk one row: at x = 1, ReLU of −2 is 0, so the output is 0 instead of −6. That corner is the bend. This is why depth is useful only when activations are nonlinear.</aside>
+</section>
+<section data-id="pair">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Match the task</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:32px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">Activation and loss depend on the question</h2></div></div>
+<div class="sl-block" data-block-type="text" style="width:1152px;left:64px;top:150px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><table style="width:100%;border-collapse:collapse;background:#ffffff;font-size:20px;color:#1c2430;">
+<tr style="background:#0072b2;color:#ffffff;">
+<th style="text-align:left;padding:14px 16px;">Where</th>
+<th style="text-align:left;padding:14px 16px;">Activation</th>
+<th style="text-align:left;padding:14px 16px;">Loss</th>
+</tr>
+<tr><td style="padding:13px 16px;">Hidden layer</td><td style="padding:13px 16px;">ReLU</td><td style="padding:13px 16px;">Set by the task, not by ReLU</td></tr>
+<tr style="background:#f4f7fa;"><td style="padding:13px 16px;">Pass / fail output</td><td style="padding:13px 16px;">Sigmoid</td><td style="padding:13px 16px;">Binary cross-entropy</td></tr>
+<tr><td style="padding:13px 16px;">3 or more classes</td><td style="padding:13px 16px;">Softmax</td><td style="padding:13px 16px;">Categorical cross-entropy</td></tr>
+<tr style="background:#f4f7fa;"><td style="padding:13px 16px;">A numeric output</td><td style="padding:13px 16px;">Linear (none)</td><td style="padding:13px 16px;">Squared error</td></tr>
+</table></div></div>
+<div class="sl-block" data-block-type="text" style="width:1150px;left:64px;top:500px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#3d4c5c;font-size:22px;line-height:1.4;">Softmax turns a score per class into probabilities that add up to 1. Our lab is the pass-or-fail row.</p></div></div>
+<aside class="notes">Do not ask them to memorize every pair. Ask which row matches the lab: two classes, pass or fail, so sigmoid at the output and binary cross-entropy. Softmax is the multiclass cousin: exponentiate each score, divide by the total, and the probabilities sum to 1. Regression, such as predicting a price, uses no squashing at the output and squared error. scikit-learn's MLPClassifier chooses the output activation for you from the number of classes. You mainly choose the hidden activation, which defaults to ReLU.</aside>
+</section>
+<section data-id="squared">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Regression loss</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:36px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">Squared error punishes big misses</h2></div></div>
+<div class="sl-block" data-block-type="text" style="width:760px;left:64px;top:155px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><table style="width:100%;border-collapse:collapse;background:#ffffff;font-size:22px;color:#1c2430;">
+<tr style="background:#10283d;color:#ffffff;">
+<th style="text-align:left;padding:12px 16px;">House</th>
+<th style="padding:12px 16px;">True</th>
+<th style="padding:12px 16px;">Predicted</th>
+<th style="padding:12px 16px;">Error</th>
+<th style="padding:12px 16px;">Squared</th>
+</tr>
+<tr><td style="padding:12px 16px;">A</td><td style="padding:12px 16px;text-align:center;">10</td><td style="padding:12px 16px;text-align:center;">7</td><td style="padding:12px 16px;text-align:center;">3</td><td style="padding:12px 16px;text-align:center;">9</td></tr>
+<tr style="background:#f4f7fa;"><td style="padding:12px 16px;">B</td><td style="padding:12px 16px;text-align:center;">4</td><td style="padding:12px 16px;text-align:center;">5</td><td style="padding:12px 16px;text-align:center;">−1</td><td style="padding:12px 16px;text-align:center;">1</td></tr>
+<tr><td style="padding:12px 16px;">C</td><td style="padding:12px 16px;text-align:center;">6</td><td style="padding:12px 16px;text-align:center;">6</td><td style="padding:12px 16px;text-align:center;">0</td><td style="padding:12px 16px;text-align:center;">0</td></tr>
+<tr style="background:#e8f3fb;"><td style="padding:12px 16px;font-weight:650;" colspan="4">Mean of the squared errors</td><td style="padding:12px 16px;text-align:center;font-weight:650;">3.33</td></tr>
+</table></div></div>
+<div class="sl-block" data-block-type="text" style="width:366px;left:850px;top:155px;height:390px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:24px;height:100%;box-sizing:border-box;">
+<p style="margin:0;color:#0072b2;font-size:20px;font-weight:650;">Why square?</p>
+<p style="margin:16px 0 0;color:#1c2430;font-size:20px;line-height:1.4;">+3 and −3 cannot cancel.</p>
+<p style="margin:14px 0 0;color:#1c2430;font-size:20px;line-height:1.4;">An error of 3 costs 9. An error of 1 costs 1.</p>
+</div></div></div>
+<div class="sl-block" data-block-type="text" style="width:1150px;left:64px;top:590px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#5c6b78;font-size:20px;">Prices are in units of $100,000. Loss is the average of (y − ŷ)². Zero would be a perfect fit.</p></div></div>
+<aside class="notes">Loss is one number: 0 is perfect, bigger is worse. We average it over the training examples. For numbers, squared error. Ask why we square instead of averaging the raw errors. Two reasons: positive and negative errors would cancel, and a large miss costs much more than a small one. House A is off by 3, which contributes 9. House B is off by 1, which contributes 1. The mean is 10 divided by 3, about 3.33. Training means searching for weights that make this number small. These houses are a made-up example.</aside>
+</section>
+<section data-id="cross">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Classification loss</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:34px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">Cross-entropy scores the true class</h2></div></div>
+<div class="sl-block" data-block-type="text" style="width:560px;left:64px;top:160px;height:460px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#10283d;border-radius:18px;padding:32px;height:100%;box-sizing:border-box;">
+<p style="margin:0;color:#8ec8ee;font-size:16px;font-weight:700;">LOSS = −ln(p)</p>
+<p style="margin:20px 0 0;color:#ffffff;font-size:26px;line-height:1.35;font-weight:650;">p is the probability the network gave the true class.</p>
+<p style="margin:24px 0 0;color:#d5e4f0;font-size:22px;line-height:1.4;">Confident and right: tiny loss.<br/>Confident and wrong: huge loss.</p>
+</div></div></div>
+<div class="sl-block" data-block-type="text" style="width:560px;left:656px;top:160px;height:460px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:32px;height:100%;box-sizing:border-box;">
+<p style="margin:0;color:#0072b2;font-size:16px;font-weight:700;">WORKED EXAMPLE</p>
+<p style="margin:18px 0 0;color:#1c2430;font-size:22px;line-height:1.45;">Softmax says<br/>cat 0.66 · dog 0.24 · bird 0.10</p>
+<p style="margin:16px 0 0;color:#1c2430;font-size:22px;line-height:1.45;">The photo is a cat, so<br/>loss = −ln(0.66) ≈ 0.42</p>
+</div></div></div>
+<aside class="notes">For categories we do not use squared error on a 0/1 label as the main story. Cross-entropy uses only the probability placed on the correct class. If the network says 0.66 on cat and the photo is a cat, loss is about 0.42. If it had said 0.99, the loss would be near 0. If it had said 0.01 on the true class, −ln(0.01) is about 4.6, a large penalty. Preview the check question: if the true class gets probability 0.25, and ln(0.25) is about −1.39, the loss is about 1.39. Softmax made 0.66, 0.24, and 0.10 add to 1.</aside>
+</section>
+<section data-id="gd">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">How it learns</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:36px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">Gradient descent walks the loss downhill</h2></div></div>
+<div class="sl-block" data-block-type="text" style="width:360px;left:64px;top:160px;height:200px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:20px 22px;height:100%;box-sizing:border-box;">
+<p style="margin:0;color:#0072b2;font-size:26px;font-weight:650;">1  Start</p>
+<p style="margin:10px 0 0;color:#3d4c5c;font-size:20px;line-height:1.35;">Begin with initial weights and biases.</p></div></div></div><div class="sl-block" data-block-type="text" style="width:360px;left:464px;top:160px;height:200px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:20px 22px;height:100%;box-sizing:border-box;">
+<p style="margin:0;color:#0072b2;font-size:26px;font-weight:650;">2  Predict</p>
+<p style="margin:10px 0 0;color:#3d4c5c;font-size:20px;line-height:1.35;">Push a batch through the network.</p></div></div></div><div class="sl-block" data-block-type="text" style="width:360px;left:864px;top:160px;height:200px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:20px 22px;height:100%;box-sizing:border-box;">
+<p style="margin:0;color:#0072b2;font-size:26px;font-weight:650;">3  Score</p>
+<p style="margin:10px 0 0;color:#3d4c5c;font-size:20px;line-height:1.35;">Compare predictions with the truth.</p></div></div></div><div class="sl-block" data-block-type="text" style="width:360px;left:64px;top:420px;height:200px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:20px 22px;height:100%;box-sizing:border-box;">
+<p style="margin:0;color:#0072b2;font-size:26px;font-weight:650;">4  Slope</p>
+<p style="margin:10px 0 0;color:#3d4c5c;font-size:20px;line-height:1.35;">See how each weight affects the loss.</p></div></div></div><div class="sl-block" data-block-type="text" style="width:360px;left:464px;top:420px;height:200px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:20px 22px;height:100%;box-sizing:border-box;">
+<p style="margin:0;color:#0072b2;font-size:26px;font-weight:650;">5  Step</p>
+<p style="margin:10px 0 0;color:#3d4c5c;font-size:20px;line-height:1.35;">Nudge weights so the loss falls.</p></div></div></div><div class="sl-block" data-block-type="text" style="width:360px;left:864px;top:420px;height:200px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:20px 22px;height:100%;box-sizing:border-box;">
+<p style="margin:0;color:#0072b2;font-size:26px;font-weight:650;">6  Repeat</p>
+<p style="margin:10px 0 0;color:#3d4c5c;font-size:20px;line-height:1.35;">Stop when the loss levels off.</p></div></div></div>
+<aside class="notes">Gradient descent is the optimizer: it changes weights and biases to reduce the loss. The six beats are start, predict, score, find slopes, step, repeat. Slopes come from backpropagation, next. The step itself is the update rule on the following slide. Say plainly that we do not try every possible weight. We use the slope at the current weight to decide which way to move. Libraries such as Adam adjust the step size for each weight. In the lab, solver='adam' is that helper.</aside>
+</section>
+<section data-id="update">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">The update rule</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:34px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">new weight = old weight − ρ × slope</h2></div></div>
+<div class="sl-block" data-block-type="text" style="width:560px;left:64px;top:160px;height:420px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:28px;height:100%;box-sizing:border-box;">
+<p style="margin:0;color:#c45c26;font-size:18px;font-weight:700;">SLOPE IS POSITIVE · +4</p>
+<p style="margin:16px 0 0;color:#1c2430;font-size:22px;line-height:1.45;">Loss rises if this weight grows, so the weight must come down.</p>
+<p style="margin:20px 0 0;color:#1c2430;font-size:24px;font-weight:650;">2.0 − 0.1 × 4 = 1.6</p>
+</div></div></div>
+<div class="sl-block" data-block-type="text" style="width:560px;left:656px;top:160px;height:420px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#e8f3fb;border-radius:18px;padding:28px;height:100%;box-sizing:border-box;">
+<p style="margin:0;color:#0072b2;font-size:18px;font-weight:700;">SLOPE IS NEGATIVE · −6</p>
+<p style="margin:16px 0 0;color:#1c2430;font-size:22px;line-height:1.45;">Loss falls if this weight grows, so the weight should go up.</p>
+<p style="margin:20px 0 0;color:#1c2430;font-size:24px;font-weight:650;">0.0 − 0.1 × (−6) = 0.6</p>
+</div></div></div>
+<div class="sl-block" data-block-type="text" style="width:1150px;left:64px;top:610px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#5c6b78;font-size:20px;">ρ is the learning rate: the step size we choose. The minus sign is what makes the step go downhill.</p></div></div>
+<aside class="notes">Write the rule once: new = old − learning rate × slope. ρ is the Greek letter rho, just a name for the step size. First case: slope +4 means the loss increases as the weight increases, so we subtract and the weight falls from 2.0 to 1.6. Second case: slope −6 means increasing the weight decreases the loss, and minus a negative is a step up, from 0 to 0.6. Ask which symbol we pick and which one the data determines. We pick ρ. The slope comes from the loss and the current weights.</aside>
+</section>
+<section data-id="rate">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Choosing ρ</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:36px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">Step size is a choice, not a result</h2></div></div>
+<div class="sl-block" data-block-type="image" style="width:1120px;height:500px;left:80px;top:130px;"><div class="sl-block-content" style="z-index:11;width:100%;height:100%;"><img alt="Learning rate too small, useful, and too big" src="deck-week12/learning-rate.svg" style="width:100%;height:100%;object-fit:contain;"/></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:640px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#5c6b78;font-size:18px;">Same toy loss, (θ − 3)², started at 0. After 10 steps: too small still near 0.6, a useful step near 2.7, too big has run off past −15.</p></div></div>
+<aside class="notes">Use the valley picture. Too small, ρ = 0.01: after 10 steps θ is only about 0.55. Safe and slow. A useful step, ρ = 0.1: after 10 steps θ is about 2.68, closing in on the minimum at 3. Too big, ρ = 1.1: the steps overshoot and grow, and after 10 steps θ is about −15.6. These are calculated from the toy loss (θ − 3)² with slope 2(θ − 3), not from the lab. In practice we try a few values. Adam, which the lab uses, adapts the step. The lab still lets them set learning_rate_init and watch the loss curve.</aside>
+</section>
+<section data-id="batches">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Mini-batches and epochs</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:32px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">One update uses a small group, not every row</h2></div></div>
+<div class="sl-block" data-block-type="text" style="width:1152px;left:64px;top:155px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><div style="display:flex;gap:10px;">
+<div style="flex:1;background:#0072b2;color:#fff;border-radius:12px;text-align:center;padding:18px 0;font-size:18px;font-weight:650;">1</div>
+<div style="flex:1;background:#0072b2;color:#fff;border-radius:12px;text-align:center;padding:18px 0;font-size:18px;font-weight:650;">2</div>
+<div style="flex:1;background:#0072b2;color:#fff;border-radius:12px;text-align:center;padding:18px 0;font-size:18px;font-weight:650;">3</div>
+<div style="flex:1;background:#0072b2;color:#fff;border-radius:12px;text-align:center;padding:18px 0;font-size:18px;font-weight:650;">4</div>
+<div style="flex:1;background:#0072b2;color:#fff;border-radius:12px;text-align:center;padding:18px 0;font-size:18px;font-weight:650;">5</div>
+<div style="flex:1;background:#0f7a72;color:#fff;border-radius:12px;text-align:center;padding:18px 0;font-size:18px;font-weight:650;">6</div>
+<div style="flex:1;background:#0f7a72;color:#fff;border-radius:12px;text-align:center;padding:18px 0;font-size:18px;font-weight:650;">7</div>
+<div style="flex:1;background:#0f7a72;color:#fff;border-radius:12px;text-align:center;padding:18px 0;font-size:18px;font-weight:650;">8</div>
+<div style="flex:1;background:#0f7a72;color:#fff;border-radius:12px;text-align:center;padding:18px 0;font-size:18px;font-weight:650;">9</div>
+<div style="flex:1;background:#0f7a72;color:#fff;border-radius:12px;text-align:center;padding:18px 0;font-size:18px;font-weight:650;">10</div>
+</div></div></div>
+<div class="sl-block" data-block-type="text" style="width:560px;left:64px;top:270px;height:360px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:26px;height:100%;box-sizing:border-box;">
+<p style="margin:0;color:#0072b2;font-size:22px;font-weight:650;">The words</p>
+<p style="margin:16px 0 0;color:#1c2430;font-size:20px;line-height:1.45;"><strong>Batch</strong> — a small random group, often 32 to 128 rows.</p>
+<p style="margin:12px 0 0;color:#1c2430;font-size:20px;line-height:1.45;"><strong>Step</strong> — one weight update, from one batch.</p>
+<p style="margin:12px 0 0;color:#1c2430;font-size:20px;line-height:1.45;"><strong>Epoch</strong> — one full pass through the training rows.</p>
+</div></div></div>
+<div class="sl-block" data-block-type="text" style="width:560px;left:656px;top:270px;height:360px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#10283d;border-radius:18px;padding:26px;height:100%;box-sizing:border-box;">
+<p style="margin:0;color:#8ec8ee;font-size:22px;font-weight:650;">1,000 rows, batch 100</p>
+<p style="margin:18px 0 0;color:#ffffff;font-size:22px;line-height:1.45;">10 batches → 10 steps<br/>= 1 epoch</p>
+<p style="margin:16px 0 0;color:#d5e4f0;font-size:20px;line-height:1.45;">20 epochs = 200 steps.<br/>A digits-scale example: 48,000 images ÷ 128 ≈ 375 steps per epoch.</p>
+</div></div></div>
+<aside class="notes">Point at the ten blocks: each block is one batch and one weight update. Together they are one epoch. A batch is a small random group, say 100 or 128 rows, not the whole dataset. That estimate of the slope is noisier than using every row, and it is much cheaper. Twenty epochs means twenty passes, 200 updates in this example. The 48,000 ÷ 128 figure is a scale illustration for a digits-sized training set, about 375 updates per epoch. In the lab, max_iter is the maximum number of epochs, and training may stop earlier if the loss levels off. MLPClassifier uses mini-batches by default.</aside>
+</section>
+<section data-id="stop">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Knowing when to stop</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:34px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">A falling training loss is not the goal</h2></div></div>
+<div class="sl-block" data-block-type="text" style="width:370px;left:64px;top:160px;height:460px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:22px 24px;height:100%;box-sizing:border-box;"><p style="margin:0;color:#0072b2;font-size:28px;font-weight:650;letter-spacing:-0.03em;line-height:1;">01</p><p style="margin:12px 0 0;color:#1c2430;font-size:24px;line-height:1.2;font-weight:650;">Early stopping</p><p style="margin:10px 0 0;color:#3d4c5c;font-size:18px;line-height:1.35;">Stop when validation loss stops improving, even if training loss is still falling.</p></div></div></div>
+<div class="sl-block" data-block-type="text" style="width:370px;left:454px;top:160px;height:460px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:22px 24px;height:100%;box-sizing:border-box;"><p style="margin:0;color:#0f7a72;font-size:28px;font-weight:650;letter-spacing:-0.03em;line-height:1;">02</p><p style="margin:12px 0 0;color:#1c2430;font-size:24px;line-height:1.2;font-weight:650;">Weight penalty</p><p style="margin:10px 0 0;color:#3d4c5c;font-size:18px;line-height:1.35;">A ridge-style L2 penalty shrinks weights. In scikit-learn that knob is alpha.</p></div></div></div>
+<div class="sl-block" data-block-type="text" style="width:370px;left:844px;top:160px;height:460px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:22px 24px;height:100%;box-sizing:border-box;"><p style="margin:0;color:#c45c26;font-size:28px;font-weight:650;letter-spacing:-0.03em;line-height:1;">03</p><p style="margin:12px 0 0;color:#1c2430;font-size:24px;line-height:1.2;font-weight:650;">Dropout</p><p style="margin:10px 0 0;color:#3d4c5c;font-size:18px;line-height:1.35;">During training, randomly turn some units off so the network cannot rely on one neuron.</p></div></div></div>
+<aside class="notes">Connect this to overfitting from the tree weeks. Early stopping watches a validation set that was not used to update the weights. When validation loss stops improving, more epochs are memorizing the training set. Regularization: alpha in MLPClassifier is an L2 penalty, the same idea as ridge. Larger alpha means smaller weights and a simpler network. Dropout is the third idea: randomly disable units during training so no single neuron can carry the prediction. You do not need to turn dropout on in today's lab. Name it so the textbook section is familiar. The lab's practical version of 'too flexible' is comparing 1, 5, and 20 hidden units.</aside>
+</section>
+<section data-id="backprop">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Backpropagation</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:36px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">Send the blame backward</h2></div></div>
+<div class="sl-block" data-block-type="image" style="width:1120px;height:520px;left:80px;top:120px;"><div class="sl-block-content" style="z-index:11;width:100%;height:100%;"><img alt="Forward pass to the loss, then gradients backward" src="deck-week12/backprop.svg" style="width:100%;height:100%;object-fit:contain;"/></div></div>
+<aside class="notes">The problem: a network can have thousands of weights. After we know the loss, which weights should move, and by how much? Backpropagation answers that. Forward pass makes the prediction and the loss. Backward pass assigns each weight a gradient: how much the loss would change if that weight changed a little. Gradient descent then uses those gradients in the update rule. The chain-rule picture, if you want it: if h changes twice as fast as w, and ŷ changes three times as fast as h, then ŷ changes six times as fast as w. Two times three is six. You do not need them to compute a derivative by hand beyond the next slide.</aside>
+</section>
+<section data-id="backprop-hand">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Backprop by hand</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:36px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">One hidden step, no activation</h2></div></div>
+<div class="sl-block" data-block-type="text" style="width:1152px;left:64px;top:150px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><div style="background:#f4f7fa;border-radius:18px;padding:22px 28px;">
+<p style="margin:0;color:#1c2430;font-size:24px;line-height:1.45;"><strong>Forward.</strong> x = 2, w1 = 3, so h = 6. Then w2 = 0.5, so ŷ = 3. True y = 5.</p>
+<p style="margin:8px 0 0;color:#1c2430;font-size:24px;">Loss = ½(5 − 3)² = <strong>2</strong>. The prediction is too low.</p>
+</div></div></div>
+<div class="sl-block" data-block-type="text" style="width:560px;left:64px;top:310px;height:250px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#ffffff;border-radius:18px;padding:22px 26px;height:100%;box-sizing:border-box;border:1px solid #e6edf2;">
+<p style="margin:0;color:#c45c26;font-size:18px;font-weight:700;">SLOPE FOR w2</p>
+<p style="margin:12px 0 0;color:#1c2430;font-size:22px;line-height:1.4;">(ŷ − y) × h = −2 × 6 = <strong>−12</strong></p>
+<p style="margin:10px 0 0;color:#3d4c5c;font-size:18px;">w2 becomes 0.5 − 0.01×(−12) = 0.62</p>
+</div></div></div>
+<div class="sl-block" data-block-type="text" style="width:560px;left:656px;top:310px;height:250px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#ffffff;border-radius:18px;padding:22px 26px;height:100%;box-sizing:border-box;border:1px solid #e6edf2;">
+<p style="margin:0;color:#0072b2;font-size:18px;font-weight:700;">SLOPE FOR w1</p>
+<p style="margin:12px 0 0;color:#1c2430;font-size:22px;line-height:1.4;">−2 × 0.5 × 2 = <strong>−2</strong></p>
+<p style="margin:10px 0 0;color:#3d4c5c;font-size:18px;">w1 becomes 3 − 0.01×(−2) = 3.02</p>
+</div></div></div>
+<div class="sl-block" data-block-type="text" style="width:1150px;left:64px;top:580px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#1c2430;font-size:22px;">Check: new ŷ ≈ 3.74, and the loss falls from 2.00 to about 0.79.</p></div></div>
+<aside class="notes">Keep this slide slow. Forward: h = 3×2 = 6, ŷ = 0.5×6 = 3, loss = half of (5−3) squared = 2. The error signal at the output is ŷ − y = −2, meaning the prediction is too low. Gradient for w2 is that error times h, −2×6 = −12. Gradient for w1 multiplies along the path: error × w2 × x = −2 × 0.5 × 2 = −2. With ρ = 0.01, w2 goes to 0.62 and w1 goes to 3.02. New prediction is 0.62 × (3.02 × 2) ≈ 3.74. New loss is about 0.79. We left out the activation so the chain is visible. Say that explicitly. This is a teaching network, not the lab model.</aside>
+</section>
+<section data-id="loop">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Put together</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:36px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">The whole training loop</h2></div></div>
+<div class="sl-block" data-block-type="image" style="width:1120px;height:540px;left:80px;top:120px;"><div class="sl-block-content" style="z-index:11;width:100%;height:100%;"><img alt="Forward, loss, backward, update, then repeat" src="deck-week12/loop.svg" style="width:100%;height:100%;object-fit:contain;"/></div></div>
+<aside class="notes">This is the slide to leave up if the room gets lost. Four beats, then repeat: forward pass, loss, backward pass, update. The update is weight ← weight − ρ × gradient. One pass through every training row is an epoch. The stopping rule is about validation loss, not about driving training loss to zero. Ask them to say the four beats to a partner before the lab. In the notebook they will see loss_curve_, which is this loop written down after each epoch.</aside>
+</section>
+<section data-id="scale">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Before you fit</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:32px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">Scale the inputs. Same network, better test score.</h2></div></div>
+<div class="sl-block" data-block-type="text" style="width:360px;left:64px;top:170px;height:400px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:24px;height:100%;box-sizing:border-box;">
+<p style="margin:0;color:#5c6b78;font-size:16px;font-weight:700;">UNSCALED</p>
+<p style="margin:24px 0 0;color:#1c2430;font-size:64px;font-weight:650;letter-spacing:-0.04em;">0.90</p>
+<p style="margin:12px 0 0;color:#3d4c5c;font-size:20px;">test accuracy</p>
+</div></div></div>
+<div class="sl-block" data-block-type="text" style="width:360px;left:450px;top:170px;height:400px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#e8f3fb;border-radius:18px;padding:24px;height:100%;box-sizing:border-box;">
+<p style="margin:0;color:#0072b2;font-size:16px;font-weight:700;">SCALED</p>
+<p style="margin:24px 0 0;color:#0072b2;font-size:64px;font-weight:650;letter-spacing:-0.04em;">0.965</p>
+<p style="margin:12px 0 0;color:#3d4c5c;font-size:20px;">same network</p>
+</div></div></div>
+<div class="sl-block" data-block-type="text" style="width:380px;left:836px;top:170px;height:400px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#10283d;border-radius:18px;padding:24px;height:100%;box-sizing:border-box;">
+<p style="margin:0;color:#8ec8ee;font-size:16px;font-weight:700;">SCALED + PENALTY</p>
+<p style="margin:24px 0 0;color:#ffffff;font-size:64px;font-weight:650;letter-spacing:-0.04em;">0.972</p>
+<p style="margin:12px 0 0;color:#d5e4f0;font-size:20px;">stronger alpha</p>
+</div></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:600px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#5c6b78;font-size:20px;">Textbook demonstration, not today’s lab. Scale from the training set only, then apply that same scale to the test set.</p></div></div>
+<aside class="notes">Neural networks need inputs on a similar scale, roughly mean 0 and standard deviation 1. Otherwise a feature with large numbers dominates the weighted sum and the slopes. These three test accuracies, 0.90, 0.965, and 0.972, are a textbook demonstration that only the preprocessing and the penalty changed. Do not present them as results from the student-pass lab. In the lab we fit StandardScaler on the training rows only, then transform the test rows with that same mean and standard deviation. Fitting the scaler on all the data would leak test information. Trees did not need this. Networks do.</aside>
+</section>
+<section data-id="tradeoffs">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Using one</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:36px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">What networks are good at</h2></div></div>
+<div class="sl-block" data-block-type="text" style="width:560px;left:64px;top:155px;height:500px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:28px;height:100%;box-sizing:border-box;">
+<p style="margin:0;color:#0072b2;font-size:26px;font-weight:650;">Strengths</p>
+<p style="margin:18px 0 0;color:#1c2430;font-size:22px;line-height:1.45;">Learns patterns a straight line cannot.</p>
+<p style="margin:12px 0 0;color:#1c2430;font-size:22px;line-height:1.45;">Often improves when you add data.</p>
+<p style="margin:12px 0 0;color:#1c2430;font-size:22px;line-height:1.45;">Strong on images, speech, and text.</p>
+<p style="margin:12px 0 0;color:#1c2430;font-size:22px;line-height:1.45;">One hidden layer already bends.</p>
+</div></div></div>
+<div class="sl-block" data-block-type="text" style="width:560px;left:656px;top:155px;height:500px;"><div class="sl-block-content" style="z-index:10;text-align:left;height:100%;"><div style="background:#f4f7fa;border-radius:18px;padding:28px;height:100%;box-sizing:border-box;">
+<p style="margin:0;color:#c45c26;font-size:26px;font-weight:650;">A practical start</p>
+<p style="margin:18px 0 0;color:#1c2430;font-size:22px;line-height:1.45;">1. Scale the inputs.</p>
+<p style="margin:12px 0 0;color:#1c2430;font-size:22px;line-height:1.45;">2. Start with one hidden layer.</p>
+<p style="margin:12px 0 0;color:#1c2430;font-size:22px;line-height:1.45;">3. Use Adam. Set random_state.</p>
+<p style="margin:12px 0 0;color:#1c2430;font-size:22px;line-height:1.45;">4. If it is too flexible, add a penalty or remove units.</p>
+</div></div></div>
+<aside class="notes">Networks can learn very complicated patterns and they are the usual tool for images, audio, and text. They are slow when large, they need scaled inputs, they have many knobs, and a single network is hard to read to a nontechnical audience. Mixed tables of numbers and categories are often still a better fit for a tree or a forest. Starting recipe: one or two hidden layers, scale first, adam, and set random_state because the initial weights are random. A useful debugging habit from the book: first allow enough capacity that the model can fit the training set, then shrink it or raise alpha if the test score falls behind. Do not tune those choices on the final test set.</aside>
+</section>
+<section data-id="takeaways">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Keep these</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:36px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">Five takeaways</h2></div></div>
+<div class="sl-block" data-block-type="text" style="width:1120px;left:80px;top:150px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><div style="display:flex;gap:18px;align-items:baseline;">
+<div style="width:48px;color:#0072b2;font-size:28px;font-weight:650;">1</div>
+<div style="color:#1c2430;font-size:26px;"><strong>One neuron.</strong> A weighted sum, a bias, then a decision. The boundary is straight.</div></div></div></div><div class="sl-block" data-block-type="text" style="width:1120px;left:80px;top:250px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><div style="display:flex;gap:18px;align-items:baseline;">
+<div style="width:48px;color:#0072b2;font-size:28px;font-weight:650;">2</div>
+<div style="color:#1c2430;font-size:26px;"><strong>Hidden layer.</strong> Stacked neurons build features. Activations let the boundary bend.</div></div></div></div><div class="sl-block" data-block-type="text" style="width:1120px;left:80px;top:350px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><div style="display:flex;gap:18px;align-items:baseline;">
+<div style="width:48px;color:#0072b2;font-size:28px;font-weight:650;">3</div>
+<div style="color:#1c2430;font-size:26px;"><strong>Loss.</strong> Squared error for numbers. Cross-entropy for categories.</div></div></div></div><div class="sl-block" data-block-type="text" style="width:1120px;left:80px;top:450px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><div style="display:flex;gap:18px;align-items:baseline;">
+<div style="width:48px;color:#0072b2;font-size:28px;font-weight:650;">4</div>
+<div style="color:#1c2430;font-size:26px;"><strong>Training.</strong> Backprop finds each slope. Gradient descent steps downhill.</div></div></div></div><div class="sl-block" data-block-type="text" style="width:1120px;left:80px;top:550px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><div style="display:flex;gap:18px;align-items:baseline;">
+<div style="width:48px;color:#0072b2;font-size:28px;font-weight:650;">5</div>
+<div style="color:#1c2430;font-size:26px;"><strong>Practice.</strong> Scale the inputs. Watch the test score, not only the training loss.</div></div></div></div>
+<aside class="notes">Exit check, spoken: (1) What does one neuron compute? A weighted sum plus bias, then a function. (2) Why did we add ReLU? Without it, extra layers are still a straight line. (3) Which loss for pass/fail? Cross-entropy. (4) What does backprop return? A slope for every weight. (5) Why scale? So no feature dominates because of its units. If they can say those five, the lecture landed. The lab is where they see the straight boundary fail and the bent one succeed.</aside>
+</section>
+<section data-id="check">
+<div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Check</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1160px;left:64px;top:64px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h2 style="margin:0;color:#1c2430;font-size:36px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">Two minutes with a neighbor</h2></div></div>
+<div class="sl-block" data-block-type="text" style="width:1150px;left:64px;top:145px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><div style="display:flex;gap:18px;align-items:flex-start;">
+<div style="width:56px;height:56px;border-radius:14px;background:#0072b2;color:#fff;font-size:26px;font-weight:650;display:flex;align-items:center;justify-content:center;">1</div>
+<p style="margin:8px 0 0;color:#1c2430;font-size:26px;line-height:1.3;">A network has 3 inputs, 4 hidden units, and 1 output. How many parameters?</p></div></div></div><div class="sl-block" data-block-type="text" style="width:1150px;left:64px;top:270px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><div style="display:flex;gap:18px;align-items:flex-start;">
+<div style="width:56px;height:56px;border-radius:14px;background:#0072b2;color:#fff;font-size:26px;font-weight:650;display:flex;align-items:center;justify-content:center;">2</div>
+<p style="margin:8px 0 0;color:#1c2430;font-size:26px;line-height:1.3;">You remove every activation from a 10-layer network. What kind of model is left?</p></div></div></div><div class="sl-block" data-block-type="text" style="width:1150px;left:64px;top:395px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><div style="display:flex;gap:18px;align-items:flex-start;">
+<div style="width:56px;height:56px;border-radius:14px;background:#0072b2;color:#fff;font-size:26px;font-weight:650;display:flex;align-items:center;justify-content:center;">3</div>
+<p style="margin:8px 0 0;color:#1c2430;font-size:26px;line-height:1.3;">The true class gets probability 0.25. What is the cross-entropy loss? ln 0.25 ≈ −1.39.</p></div></div></div><div class="sl-block" data-block-type="text" style="width:1150px;left:64px;top:520px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><div style="display:flex;gap:18px;align-items:flex-start;">
+<div style="width:56px;height:56px;border-radius:14px;background:#0072b2;color:#fff;font-size:26px;font-weight:650;display:flex;align-items:center;justify-content:center;">4</div>
+<p style="margin:8px 0 0;color:#1c2430;font-size:26px;line-height:1.3;">The learning rate is enormous. What happens to the loss?</p></div></div></div>
+<aside class="notes">Give two minutes, then take answers. (1) (3+1)×4 + (4+1)×1 = 16 + 5 = 21. The input layer adds nothing. This is a different shape from the lab network, which is also 21. The count is the point, not the coincidence. (2) A linear model. Stacking weighted sums without an activation collapses to one line. (3) −ln(0.25) ≈ 1.39. (4) The steps overshoot the valley. The loss can jump around or grow instead of settling. Do not accept 'it learns faster' as a full answer.</aside>
+</section>
+<section data-background-color="#10283d" data-id="lab">
+<div class="sl-block" data-block-type="text" style="width:1000px;left:80px;top:120px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#8ec8ee;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Lab</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1100px;left:80px;top:165px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h1 style="margin:0;color:#ffffff;font-size:48px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">Your first neural network</h1></div></div>
+<div class="sl-block" data-block-type="text" style="width:980px;left:80px;top:260px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#d5e4f0;font-size:26px;line-height:1.4;">One neuron, then a hidden layer, on the student pass-or-fail data.</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:420px;left:80px;top:390px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><a href="https://colab.research.google.com/github/Reben80/Data201-Fall2026-CRN21732/blob/main/week-12/Week12_Neural_Network_Lab.ipynb" style="text-decoration:none;"><div style="background:#F9AB00;border-radius:8px;padding:14px 18px;display:inline-block;"><span style="color:#1c2430;font-size:20px;font-weight:700;letter-spacing:0.01em;">Open in Colab</span></div></a></div></div>
+<div class="sl-block" data-block-type="text" style="width:1000px;left:80px;top:500px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#d5e4f0;font-size:22px;line-height:1.4;">Straight boundary → bent boundary → count the weights → learning rate.</p></div></div>
+<div class="sl-block" data-block-type="text" style="width:1000px;left:80px;top:590px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#8ec8ee;font-size:18px;">Week12_Neural_Network_Lab.ipynb · data loads from GitHub</p></div></div>
+<aside class="notes">Send them to the Week 12 folder and the Open in Colab button. The notebook loads student_pass.csv from GitHub. Nobody needs to mount Drive. Walk the first comparison together: logistic regression is the one-neuron model, and its boundary is a straight line. The five-unit network is allowed to bend. Have them answer the six questions in the notebook. If a learning-rate cell warns that it did not converge, that is part of question 5, not a broken notebook. The data file and the notebook are in the course repo, not inside this slides zip.</aside>
+</section>
+</div></div>
+<script>
+var SLConfig = {"deck": {"id":3695412,"slug":"deck-week12","title":"Neural networks","description":"","width":1280,"height":720,"margin":0.05,"visibility":"self","published_at":null,"sanitize_messages":null,"thumbnail_url":"","view_count":0,"user":{"id":2696400,"username":"rebinmuhammad","name":"Rebin Muhammad","description":null,"thumbnail_url":"","account_type":"lite","team_id":null,"settings":{"id":57306192,"present_controls":true,"present_upsizing":true,"present_pointer":false,"present_notes":true,"default_deck_tag_id":null}},"background_transition":"slide","transition":"slide","theme_id":null,"theme_font":"montserrat","theme_color":"white-blue","auto_slide_interval":0,"comments_enabled":true,"forking_enabled":false,"rolling_links":false,"center":false,"shuffle":null,"should_loop":false,"share_notes":null,"slide_number":null,"slide_count":26,"rtl":false,"version":2,"collaborative":null,"deck_user_editor_limit":1,"data_updated_at":1764790000000,"content_version":1,"font_typekit":null,"font_google":null,"time_limit":null,"navigation_mode":"default","upsizing_enabled":null,"language":"en","source_deck_id":null,"notes":{}}};
+SLConfig.fonts_url = 'lib/fonts/';
+</script>
+<script src="lib/reveal.js"></script>
+<script src="lib/reveal-plugins.js"></script>
+<script src="lib/offline.js"></script>
+<script src="lib/katex.min.js"></script>
+<script src="lib/auto-render.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  renderMathInElement(document.body, {
+    delimiters: [
+      {left: "\\(", right: "\\)", display: false},
+      {left: "\\[", right: "\\]", display: true}
+    ],
+    throwOnError: false
+  });
+});
+</script>
+<script>
+Reveal.initialize({
+  width: 1280,
+  height: 720,
+  margin: 0.05,
+  hash: true,
+  controls: true,
+  progress: true,
+  mouseWheel: false,
+  showNotes: false,
+  slideNumber: false,
+  fragmentInURL: true,
+  autoSlide: 0,
+  autoSlideStoppable: true,
+  center: false,
+  shuffle: false,
+  loop: false,
+  rtl: false,
+  navigationMode: "default",
+  transition: "slide",
+  backgroundTransition: "slide",
+  highlight: { escapeHTML: false },
+  plugins: [ RevealZoom, RevealNotes, RevealMarkdown, RevealHighlight ]
+});
+</script>
+</body>
+</html>

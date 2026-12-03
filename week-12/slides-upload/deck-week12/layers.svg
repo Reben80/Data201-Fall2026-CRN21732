@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="480" viewBox="0 0 1120 480">
+  <rect width="1120" height="480" fill="#f7f9fb" rx="20"/>
+  <text x="560" y="36" text-anchor="middle" fill="#0072b2" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700">Every arrow is its own weight. Every neuron has its own bias.</text>
+
+  <g stroke="#c5d0da" stroke-width="1.6" fill="none">
+    <line x1="230" y1="130" x2="470" y2="110"/>
+    <line x1="230" y1="130" x2="470" y2="230"/>
+    <line x1="230" y1="130" x2="470" y2="350"/>
+    <line x1="230" y1="240" x2="470" y2="110"/>
+    <line x1="230" y1="240" x2="470" y2="230"/>
+    <line x1="230" y1="240" x2="470" y2="350"/>
+    <line x1="230" y1="350" x2="470" y2="110"/>
+    <line x1="230" y1="350" x2="470" y2="230"/>
+    <line x1="230" y1="350" x2="470" y2="350"/>
+    <line x1="610" y1="110" x2="860" y2="230"/>
+    <line x1="610" y1="230" x2="860" y2="230"/>
+    <line x1="610" y1="350" x2="860" y2="230"/>
+  </g>
+
+  <g font-family="Montserrat, Arial, sans-serif" font-weight="650" font-size="16" fill="#ffffff">
+    <circle cx="200" cy="130" r="32" fill="#0072b2"/>
+    <text x="200" y="136" text-anchor="middle">x1</text>
+    <circle cx="200" cy="240" r="32" fill="#0072b2"/>
+    <text x="200" y="246" text-anchor="middle">x2</text>
+    <circle cx="200" cy="350" r="32" fill="#0072b2"/>
+    <text x="200" y="356" text-anchor="middle">x3</text>
+
+    <circle cx="540" cy="110" r="36" fill="#0f7a72"/>
+    <text x="540" y="116" text-anchor="middle">h1</text>
+    <circle cx="540" cy="230" r="36" fill="#0f7a72"/>
+    <text x="540" y="236" text-anchor="middle">h2</text>
+    <circle cx="540" cy="350" r="36" fill="#0f7a72"/>
+    <text x="540" y="356" text-anchor="middle">h3</text>
+
+    <circle cx="900" cy="230" r="42" fill="#c45c26"/>
+    <text x="900" y="236" text-anchor="middle">ŷ</text>
+  </g>
+
+  <g font-family="Montserrat, Arial, sans-serif" font-size="15" fill="#3d4c5c">
+    <text x="200" y="420" text-anchor="middle" font-weight="700" fill="#0072b2">Input layer</text>
+    <text x="200" y="442" text-anchor="middle">studied, slept, attendance</text>
+    <text x="540" y="420" text-anchor="middle" font-weight="700" fill="#0f7a72">Hidden layer</text>
+    <text x="540" y="442" text-anchor="middle">learns its own features</text>
+    <text x="900" y="420" text-anchor="middle" font-weight="700" fill="#c45c26">Output</text>
+    <text x="900" y="442" text-anchor="middle">pass or fail</text>
+  </g>
+</svg>

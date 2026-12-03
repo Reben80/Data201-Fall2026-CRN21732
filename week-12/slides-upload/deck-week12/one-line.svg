@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="480" viewBox="0 0 1120 480">
+  <rect width="1120" height="480" fill="#f7f9fb" rx="20"/>
+  <text x="40" y="40" fill="#0072b2" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700">Schematic · not real data</text>
+
+  <rect x="40" y="70" width="620" height="370" rx="16" fill="#ffffff"/>
+  <line x1="90" y1="400" x2="620" y2="400" stroke="#1c2430" stroke-width="2"/>
+  <line x1="90" y1="400" x2="90" y2="100" stroke="#1c2430" stroke-width="2"/>
+  <text x="355" y="428" text-anchor="middle" fill="#5c6b78" font-family="Montserrat, Arial, sans-serif" font-size="14">hours studied →</text>
+  <text x="70" y="250" text-anchor="middle" fill="#5c6b78" font-family="Montserrat, Arial, sans-serif" font-size="14" transform="rotate(-90 70 250)">hours slept →</text>
+
+  <g fill="#0072b2">
+    <circle cx="150" cy="150" r="8"/><circle cx="185" cy="175" r="8"/><circle cx="210" cy="140" r="8"/>
+    <circle cx="170" cy="200" r="8"/><circle cx="230" cy="165" r="8"/>
+    <circle cx="160" cy="340" r="8"/><circle cx="200" cy="370" r="8"/><circle cx="240" cy="330" r="8"/>
+    <circle cx="500" cy="350" r="8"/><circle cx="545" cy="375" r="8"/><circle cx="575" cy="340" r="8"/>
+    <circle cx="520" cy="390" r="8"/>
+  </g>
+  <g fill="#c45c26">
+    <circle cx="400" cy="165" r="8"/><circle cx="445" cy="145" r="8"/><circle cx="480" cy="185" r="8"/>
+    <circle cx="430" cy="200" r="8"/><circle cx="510" cy="155" r="8"/><circle cx="370" cy="190" r="8"/>
+    <circle cx="460" cy="125" r="8"/>
+  </g>
+  <line x1="120" y1="230" x2="610" y2="300" stroke="#1c2430" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="390" y="218" fill="#1c2430" font-family="Montserrat, Arial, sans-serif" font-size="14" font-weight="700">one straight cut</text>
+
+  <rect x="690" y="70" width="390" height="170" rx="16" fill="#ffffff"/>
+  <text x="714" y="108" fill="#0072b2" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700">ONE NEURON</text>
+  <text x="714" y="148" fill="#1c2430" font-family="Montserrat, Arial, sans-serif" font-size="22" font-weight="650">A straight boundary</text>
+  <text x="714" y="184" fill="#3d4c5c" font-family="Montserrat, Arial, sans-serif" font-size="16">Blue points land on both</text>
+  <text x="714" y="208" fill="#3d4c5c" font-family="Montserrat, Arial, sans-serif" font-size="16">sides. The cut is wrong.</text>
+
+  <rect x="690" y="260" width="390" height="180" rx="16" fill="#10283d"/>
+  <text x="714" y="304" fill="#8ec8ee" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700">THE FIX</text>
+  <text x="714" y="346" fill="#ffffff" font-family="Montserrat, Arial, sans-serif" font-size="22" font-weight="650">Add hidden neurons</text>
+  <text x="714" y="384" fill="#d5e4f0" font-family="Montserrat, Arial, sans-serif" font-size="16">Several simple cuts, combined,</text>
+  <text x="714" y="408" fill="#d5e4f0" font-family="Montserrat, Arial, sans-serif" font-size="16">can bend around the pattern.</text>
+</svg>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420">
+  <rect width="1120" height="420" fill="#f7f9fb" rx="20"/>
+  <g font-family="Montserrat, Arial, sans-serif">
+    <rect x="36" y="70" width="230" height="220" rx="18" fill="#0072b2"/>
+    <text x="151" y="130" text-anchor="middle" fill="#8ec8ee" font-size="28" font-weight="700">1</text>
+    <text x="151" y="175" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="650">Forward</text>
+    <text x="151" y="210" text-anchor="middle" fill="#d6ebf8" font-size="15">Predict on</text>
+    <text x="151" y="232" text-anchor="middle" fill="#d6ebf8" font-size="15">one batch</text>
+
+    <rect x="308" y="70" width="230" height="220" rx="18" fill="#0f7a72"/>
+    <text x="423" y="130" text-anchor="middle" fill="#b7ebe4" font-size="28" font-weight="700">2</text>
+    <text x="423" y="175" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="650">Loss</text>
+    <text x="423" y="210" text-anchor="middle" fill="#d7f3f0" font-size="15">Score against</text>
+    <text x="423" y="232" text-anchor="middle" fill="#d7f3f0" font-size="15">the truth</text>
+
+    <rect x="580" y="70" width="230" height="220" rx="18" fill="#c45c26"/>
+    <text x="695" y="130" text-anchor="middle" fill="#f8e4d8" font-size="28" font-weight="700">3</text>
+    <text x="695" y="175" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="650">Backward</text>
+    <text x="695" y="210" text-anchor="middle" fill="#f8e4d8" font-size="15">A slope for</text>
+    <text x="695" y="232" text-anchor="middle" fill="#f8e4d8" font-size="15">every weight</text>
+
+    <rect x="852" y="70" width="230" height="220" rx="18" fill="#1c2430"/>
+    <text x="967" y="130" text-anchor="middle" fill="#9fb0bf" font-size="28" font-weight="700">4</text>
+    <text x="967" y="175" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="650">Update</text>
+    <text x="967" y="214" text-anchor="middle" fill="#d5e4f0" font-size="15">w ← w − ρ × slope</text>
+  </g>
+  <text x="560" y="360" text-anchor="middle" fill="#1c2430" font-family="Montserrat, Arial, sans-serif" font-size="18" font-weight="650">Repeat for every batch, in every epoch.</text>
+  <text x="560" y="394" text-anchor="middle" fill="#5c6b78" font-family="Montserrat, Arial, sans-serif" font-size="16">Stop when validation loss stops improving, even if training loss still falls.</text>
+</svg>

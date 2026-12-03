@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="440" viewBox="0 0 1120 440">
+  <rect width="1120" height="440" fill="#f7f9fb" rx="20"/>
+
+  <text x="560" y="48" text-anchor="middle" fill="#0072b2" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700">FORWARD · make a prediction</text>
+  <line x1="150" y1="78" x2="980" y2="78" stroke="#0072b2" stroke-width="3"/>
+  <polygon points="980,70 998,78 980,86" fill="#0072b2"/>
+
+  <rect x="40" y="140" width="200" height="110" rx="16" fill="#0072b2"/>
+  <text x="140" y="188" text-anchor="middle" fill="#ffffff" font-family="Montserrat, Arial, sans-serif" font-size="22" font-weight="650">Input</text>
+  <text x="140" y="216" text-anchor="middle" fill="#d6ebf8" font-family="Montserrat, Arial, sans-serif" font-size="15">x</text>
+
+  <rect x="310" y="140" width="220" height="110" rx="16" fill="#0f7a72"/>
+  <text x="420" y="188" text-anchor="middle" fill="#ffffff" font-family="Montserrat, Arial, sans-serif" font-size="22" font-weight="650">Hidden</text>
+  <text x="420" y="216" text-anchor="middle" fill="#d7f3f0" font-family="Montserrat, Arial, sans-serif" font-size="15">activation</text>
+
+  <rect x="600" y="140" width="220" height="110" rx="16" fill="#c45c26"/>
+  <text x="710" y="188" text-anchor="middle" fill="#ffffff" font-family="Montserrat, Arial, sans-serif" font-size="22" font-weight="650">Output</text>
+  <text x="710" y="216" text-anchor="middle" fill="#f8e4d8" font-family="Montserrat, Arial, sans-serif" font-size="15">prediction ŷ</text>
+
+  <rect x="880" y="140" width="200" height="110" rx="16" fill="#1c2430"/>
+  <text x="980" y="188" text-anchor="middle" fill="#ffffff" font-family="Montserrat, Arial, sans-serif" font-size="22" font-weight="650">Loss</text>
+  <text x="980" y="216" text-anchor="middle" fill="#9fb0bf" font-family="Montserrat, Arial, sans-serif" font-size="15">how wrong</text>
+
+  <text x="560" y="330" text-anchor="middle" fill="#c45c26" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700">BACKWARD · send the blame back</text>
+  <line x1="980" y1="360" x2="150" y2="360" stroke="#c45c26" stroke-width="3"/>
+  <polygon points="150,352 132,360 150,368" fill="#c45c26"/>
+
+  <text x="560" y="410" text-anchor="middle" fill="#3d4c5c" font-family="Montserrat, Arial, sans-serif" font-size="16">Chain rule: if each step multiplies the change, multiply those factors. 2 × 3 = 6.</text>
+</svg>
