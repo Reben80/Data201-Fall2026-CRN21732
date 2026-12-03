@@ -9,12 +9,83 @@
 <body class="reveal-viewport theme-font-montserrat theme-color-white-blue">
 <div class="reveal"><div class="slides">
 <section data-id="title">
-<div class="sl-block" data-block-type="text" style="width:1000px;left:80px;top:150px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Data 201 · Week 12</p></div></div>
-<div class="sl-block" data-block-type="text" style="width:1100px;left:80px;top:198px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><h1 style="margin:0;color:#1c2430;font-size:64px;line-height:1.08;font-weight:650;letter-spacing:-0.03em;">Neural networks</h1></div></div>
-<div class="sl-block" data-block-type="text" style="width:200px;left:80px;top:292px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;"><span style="display:inline-block;width:88px;height:5px;background:#0072b2;"></span></p></div></div>
-<div class="sl-block" data-block-type="text" style="width:1000px;left:80px;top:328px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#1c2430;font-size:28px;line-height:1.35;">From one neuron to a network that can bend</p></div></div>
-<div class="sl-block" data-block-type="text" style="width:800px;left:80px;top:540px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#1c2430;font-size:28px;line-height:1.35;">Rebin Muhammad<br/><span style="color:#5c6b78;font-size:20px;">Montgomery College</span></p></div></div>
-<aside class="notes">Open with the lab story: will a student pass, given hours studied and hours slept? Last week a forest averaged many trees. This week one model builds its own features. Promise: by the end they can explain the structure and how training changes the weights. Readings are ISLP Chapter 10 and the Müller and Guido neural-network section. We will not derive every derivative.</aside>
+<div class="sl-block" data-block-type="drawing" style="width:1280px;height:720px;left:0;top:0;" data-block-id="week12bg">
+    <div class="sl-block-content" style="z-index:1;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1280 720" preserveAspectRatio="none">
+            <rect width="1280" height="720" fill="#eef4f8"></rect>
+        </svg>
+    </div>
+</div>
+<div class="sl-block" data-block-type="text" style="width:650px;left:80px;top:150px;height:auto;" data-block-id="week12label">
+    <div class="sl-block-content" style="z-index:14;text-align:left;" data-placeholder-tag="p">
+        <p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">DATA 201 · Week 12</p>
+    </div>
+</div>
+<div class="sl-block" data-block-type="text" style="width:650px;left:80px;top:200px;height:auto;" data-block-id="week12title">
+    <div class="sl-block-content" style="z-index:16;text-align:left;" data-placeholder-tag="p">
+        <h1 style="margin:0;color:#1c2430;font-size:64px;line-height:1.12;font-weight:650;letter-spacing:-0.03em;">Neural<br>networks<br>that learn</h1>
+    </div>
+</div>
+<div class="sl-block" data-block-type="drawing" style="width:88px;height:5px;left:80px;top:435px;" data-block-id="week12accent">
+    <div class="sl-block-content" style="z-index:12;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 88 5">
+            <rect width="88" height="5" fill="#0072b2"></rect>
+        </svg>
+    </div>
+</div>
+<div class="sl-block" data-block-type="text" style="width:610px;left:80px;top:470px;height:auto;" data-block-id="week12subtitle">
+    <div class="sl-block-content" style="z-index:15;text-align:left;" data-placeholder-tag="p">
+        <p style="margin:0;color:#1c2430;font-size:27px;line-height:1.35;">From one neuron to a boundary that can bend</p>
+    </div>
+</div>
+<div class="sl-block" data-block-type="text" style="width:500px;left:80px;top:590px;height:auto;" data-block-id="week12author">
+    <div class="sl-block-content" style="z-index:13;text-align:left;" data-placeholder-tag="p">
+        <p style="margin:0;color:#1c2430;font-size:22px;">Rebin Muhammad</p>
+        <p style="margin:5px 0 0;color:#5c6b78;font-size:17px;">Montgomery College</p>
+    </div>
+</div>
+<div class="sl-block" data-block-type="drawing" style="width:430px;height:330px;left:765px;top:195px;" data-block-id="week12visual">
+    <div class="sl-block-content" style="z-index:12;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 430 330" preserveAspectRatio="xMidYMid meet">
+            <rect x="10" y="10" width="410" height="310" rx="18" fill="#ffffff" stroke="#d7e3eb" stroke-width="1.6"></rect>
+            <text x="215" y="44" text-anchor="middle" font-size="17" fill="#1c2430" font-family="Overpass, sans-serif" font-weight="700">One neuron is not enough</text>
+            <text x="78" y="78" text-anchor="middle" font-size="12" fill="#5c6b78" font-family="Overpass, sans-serif" font-weight="700">INPUTS</text>
+            <text x="210" y="78" text-anchor="middle" font-size="12" fill="#5c6b78" font-family="Overpass, sans-serif" font-weight="700">HIDDEN</text>
+            <text x="338" y="78" text-anchor="middle" font-size="12" fill="#5c6b78" font-family="Overpass, sans-serif" font-weight="700">OUTPUT</text>
+            <g stroke="#c5d8e4" stroke-width="1.6" fill="none">
+                <line x1="96" y1="112" x2="186" y2="108"></line>
+                <line x1="96" y1="112" x2="186" y2="158"></line>
+                <line x1="96" y1="112" x2="186" y2="208"></line>
+                <line x1="96" y1="188" x2="186" y2="108"></line>
+                <line x1="96" y1="188" x2="186" y2="158"></line>
+                <line x1="96" y1="188" x2="186" y2="208"></line>
+                <line x1="234" y1="108" x2="314" y2="158"></line>
+                <line x1="234" y1="158" x2="314" y2="158"></line>
+                <line x1="234" y1="208" x2="314" y2="158"></line>
+            </g>
+            <circle cx="78" cy="112" r="16" fill="#0072b2"></circle>
+            <circle cx="78" cy="188" r="16" fill="#0072b2"></circle>
+            <text x="78" y="117" text-anchor="middle" font-size="13" fill="#ffffff" font-family="Overpass, sans-serif" font-weight="700">x1</text>
+            <text x="78" y="193" text-anchor="middle" font-size="13" fill="#ffffff" font-family="Overpass, sans-serif" font-weight="700">x2</text>
+            <circle cx="210" cy="108" r="16" fill="#0f7a72"></circle>
+            <circle cx="210" cy="158" r="16" fill="#0f7a72"></circle>
+            <circle cx="210" cy="208" r="16" fill="#0f7a72"></circle>
+            <text x="210" y="113" text-anchor="middle" font-size="13" fill="#ffffff" font-family="Overpass, sans-serif" font-weight="700">h1</text>
+            <text x="210" y="163" text-anchor="middle" font-size="13" fill="#ffffff" font-family="Overpass, sans-serif" font-weight="700">h2</text>
+            <text x="210" y="213" text-anchor="middle" font-size="13" fill="#ffffff" font-family="Overpass, sans-serif" font-weight="700">h3</text>
+            <circle cx="338" cy="158" r="22" fill="#f28b72"></circle>
+            <text x="338" y="164" text-anchor="middle" font-size="14" fill="#ffffff" font-family="Overpass, sans-serif" font-weight="700">pass</text>
+            <path d="M48 258 H382" stroke="#d7e3eb" stroke-width="2"></path>
+            <circle cx="78" cy="258" r="5" fill="#0072b2"></circle>
+            <circle cx="210" cy="258" r="5" fill="#0072b2"></circle>
+            <circle cx="338" cy="258" r="5" fill="#0072b2"></circle>
+            <text x="78" y="282" text-anchor="middle" font-size="11" fill="#5c6b78" font-family="Overpass, sans-serif">Studied, slept</text>
+            <text x="210" y="282" text-anchor="middle" font-size="11" fill="#5c6b78" font-family="Overpass, sans-serif">ReLU units</text>
+            <text x="338" y="282" text-anchor="middle" font-size="11" fill="#5c6b78" font-family="Overpass, sans-serif">Prediction</text>
+        </svg>
+    </div>
+</div>
+<aside class="notes">Open with the lab story: will a student pass, given hours studied and hours slept? Last week a forest averaged many trees. This week one model builds its own features. Point at the card: two inputs, a hidden layer, then a pass-or-fail output. Promise: by the end they can explain the structure and how training changes the weights. Readings are ISLP Chapter 10 and the Müller and Guido neural-network section. We will not derive every derivative.</aside>
 </section>
 <section data-id="today">
 <div class="sl-block" data-block-type="text" style="width:1100px;left:64px;top:32px;height:auto;"><div class="sl-block-content" style="z-index:10;text-align:left;"><p style="margin:0;color:#0072b2;font-size:15px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;">Today</p></div></div>
