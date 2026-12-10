@@ -2,6 +2,8 @@
 
 **DATA 201: Statistical Methods in Data Science**
 
+**Final project course weight: 20%.** The 100-point project rubric below determines the score within this category.
+
 This is our final scheduled meeting. Present your project to an audience that understands the problem but has not taken DATA 201.
 
 ## Presentation and deadlines

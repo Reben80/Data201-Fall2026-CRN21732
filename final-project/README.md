@@ -2,6 +2,8 @@
 
 **DATA 201: Statistical Methods in Data Science**
 
+**Course grade weight: 20%.** The project is graded out of 100 points using the rubric below.
+
 Choose a real dataset, predict an outcome, compare models fairly, and explain your findings to a general audience.
 
 **Choose one model path: neural network, decision tree, or random forest.** You do not have to fit all three. Every path uses the same evaluation standards and grading rubric.

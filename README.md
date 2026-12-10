@@ -31,8 +31,8 @@ This repository is the course hub for DATA 201. Weekly materials, labs, readings
 
 ## Quick links
 
-| [📁 Resources](Resources/) | [📁 Project 1](project1/) | [📁 Project 2](project2/) | [📁 Final Project](final-project/) |
-|----------------------------|---------------------------|---------------------------|------------------------------------|
+| [📁 Resources](Resources/) | [📁 Project 1](project1/) | [📁 Final Project](final-project/) |
+|----------------------------|---------------------------|------------------------------------|
 
 **Textbooks in this repo**
 
@@ -244,15 +244,18 @@ The revised image-recognition lecture and guided CNN lab are posted in [Week 14]
 
 ## Grading
 
+Current course weights, updated December 10, 2026. These five categories total 100%.
+
 | Course activity | Weight |
 |-----------------|--------|
-| Project 1 | 15% |
-| Project 2 | 15% |
-| Lab / homework | 20% |
-| Class discussion | 10% |
+| Project 1 | 25% |
+| Lab / homework | 35% |
+| Class discussion | 15% |
 | Museum visit | 5% |
-| Data science infographic | 5% |
-| Final project | 30% |
+| Final project | 20% |
+| **Total** | **100%** |
+
+The final project's [100-point rubric](final-project/#grading-100-points) determines the score within its 20% course weight.
 
 ## Important Fall 2026 dates
 
