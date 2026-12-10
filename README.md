@@ -31,7 +31,7 @@ This repository is the course hub for DATA 201. Weekly materials, labs, readings
 
 ## Quick links
 
-| [📁 Resources](resources/) | [📁 Project 1](project1/) | [📁 Project 2](project2/) | [📁 Final Project](final-project/) |
+| [📁 Resources](Resources/) | [📁 Project 1](project1/) | [📁 Project 2](project2/) | [📁 Final Project](final-project/) |
 |----------------------------|---------------------------|---------------------------|------------------------------------|
 
 **Textbooks in this repo**
@@ -205,18 +205,24 @@ ISLP is also available as a free PDF from the [authors' website](https://www.sta
 
 **Resources / assignment:** ISLP Ch. 10; deep-learning Colab lab / discussion
 
+The revised image-recognition lecture and guided CNN lab are posted in [Week 14](week-14/).
+
 📁 [Open week materials →](week-13/)
 
 ---
 
 ### [Week 14 — Dec 10](week-14/)
-**Responsible and reproducible ML**
-- Bias, data quality, and drift
-- Security, accountability, and model limitations
+**Deep learning for images**
+- Quick, Draw! data gallery and TensorFlow Playground demonstrations
+- Learned filters, feature maps, and max pooling
+- Dense network versus CNN on handwritten digits
+- Validation, test performance, and inspecting model mistakes
 
-**Final Project workshop**
+**Final Project preparation:** choose a neural network, decision tree, or random forest.
 
-**Resources / assignment:** Selected textbook examples; model-risk discussion
+**Resources / assignment:** [Lecture slides](week-14/Week14_Deep_Learning_Slides.pdf), [guided CNN lab](week-14/Week14_CNN_Guided_Lab.ipynb), and [final-project requirements](final-project/).
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Reben80/Data201-Fall2026-CRN21732/blob/main/week-14/Week14_CNN_Guided_Lab.ipynb)
 
 📁 [Open week materials →](week-14/)
 
@@ -225,7 +231,12 @@ ISLP is also available as a free PDF from the [authors' website](https://www.sta
 ### [Week 15 — Dec 17](week-15/)
 **Final Project**
 
-**Final Project due**
+**Final Project due and presentations**
+
+- Slides due **December 16, 11:59 PM ET**.
+- Present **December 17, 6:00–9:00 PM ET**, via Microsoft Teams.
+- **5–6 minutes per student; 4 slides maximum.**
+- Choose a **neural network, decision tree, or random forest** using the [project requirements and common rubric](final-project/).
 
 📁 [Open week materials →](week-15/)
 
@@ -254,7 +265,9 @@ ISLP is also available as a free PDF from the [authors' website](https://www.sta
 - **Last date to withdraw:** November 18, 2026
 - **Fall Break (college closed):** November 25–29, 2026
 - **Final exam week:** December 14–20, 2026
+- **Final project slides due:** December 16, 2026, 11:59 PM ET
 - **Last DATA 201 meeting / Final Project due:** Thursday, December 17, 2026
+- **Final project presentations:** December 17, 2026, 6:00–9:00 PM ET, via Microsoft Teams
 - **Official end of semester:** December 20, 2026
 
 ## Notes

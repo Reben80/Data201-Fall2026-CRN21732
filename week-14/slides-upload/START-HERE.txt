@@ -1,0 +1,8 @@
+WEEK 14: IMAGES TO PREDICTIONS
+12-slide beginner lecture that builds on the supplied Week 12 deck.
+
+Open index.html to preview. Use the arrow keys. The max-pooling answer appears on the next advance. Press S for teaching notes.
+
+For Slides.com, import the ZIP package. It uses the same index.html + deck-9c63a5/ + lib/ structure as the working export. The original 25-slide deck is separate.
+
+Suggested pacing: about 25 minutes with discussion, followed by the existing CNN lab. Notes include prompts, answers, and distinctions students may find confusing.
